@@ -26,11 +26,13 @@ if not json_dep.found()
 endif
 
 civetweb_dep = dependency('civetweb-cpp', required: false)
+civetweb_base_dep = dependency('civetweb', required: false)
 
 # Fallback for CivetWeb if not found as system dependency
 if not civetweb_dep.found()
   civetweb_proj = subproject('civetweb')
   civetweb_dep = civetweb_proj.get_variable('civetweb_dep')
+  civetweb_base_dep = civetweb_dep
 endif
 
 # wxWidgets dependency - MANDATORY - use wx-config
@@ -72,7 +74,7 @@ build_gui = true
 message('wxWidgets found via wx-config')
 
 # Include directories
-inc = include_directories('include')
+inc = include_directories('src')
 
 # Core library
 stratos_core = static_library('stratos_core',
@@ -101,6 +103,7 @@ stratos_web = static_library('stratos_web',
   ],
   include_directories: inc,
   link_with: stratos_core,
+  dependencies: [civetweb_dep, civetweb_base_dep],
   install: false
 )
 
@@ -126,6 +129,7 @@ stratos_vm = static_library('stratos_vm',
   [
     'src/vm/VMManager.cpp',
     'src/vm/CloudProvider.cpp',
+    'src/vm/CloudProviderFactory.cpp',
     'src/vm/providers/AWSProvider.cpp',
     'src/vm/providers/GCPProvider.cpp',
     'src/vm/providers/AliyunProvider.cpp',
@@ -213,7 +217,6 @@ executable('stratos-gui',
     'src/gui/ModulePanel.cpp',
     'src/gui/CertificatePanel.cpp',
     'src/gui/IPPanel.cpp',
-    'src/gui/SettingsDialog.cpp',
     'src/gui/ApiClient.cpp',
   ],
   link_with: [

@@ -4,6 +4,7 @@
 
 #include <filesystem>
 #include <fstream>
+#include <sstream>
 
 namespace stratos::core {
 
@@ -442,7 +443,78 @@ bool Database::initializeSchema() {
             status VARCHAR(20)
         ))",
         
-        // VM instances table
+        // VMs table - comprehensive VM configuration
+        R"(CREATE TABLE IF NOT EXISTS vms (
+            id VARCHAR(50) PRIMARY KEY,
+            name VARCHAR(255) NOT NULL,
+            description TEXT,
+            provider VARCHAR(50) NOT NULL,
+            region VARCHAR(50),
+            zone VARCHAR(50),
+            instance_type VARCHAR(50),
+            image_id VARCHAR(100),
+            ssh_key_id VARCHAR(100),
+            cpu_count INTEGER DEFAULT 1,
+            memory_gb INTEGER DEFAULT 1,
+            disk_gb INTEGER DEFAULT 10,
+            disk_type VARCHAR(20) DEFAULT 'ssd',
+            network_id VARCHAR(100),
+            security_group_id VARCHAR(100),
+            tags JSON,
+            user_data TEXT,
+            auto_backup BOOLEAN DEFAULT false,
+            backup_retention_days INTEGER DEFAULT 7,
+            monitoring BOOLEAN DEFAULT true,
+            state VARCHAR(20) DEFAULT 'pending',
+            provider_instance_id VARCHAR(100),
+            public_ip VARCHAR(50),
+            private_ip VARCHAR(50),
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ))",
+        
+        // VM snapshots table
+        R"(CREATE TABLE IF NOT EXISTS vm_snapshots (
+            id VARCHAR(50) PRIMARY KEY,
+            vm_id VARCHAR(50) REFERENCES vms(id),
+            name VARCHAR(255) NOT NULL,
+            description TEXT,
+            snapshot_id VARCHAR(100) NOT NULL,
+            state VARCHAR(20) DEFAULT 'pending',
+            size_gb INTEGER DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            expires_at TIMESTAMP
+        ))",
+        
+        // VM backups table
+        R"(CREATE TABLE IF NOT EXISTS vm_backups (
+            id VARCHAR(50) PRIMARY KEY,
+            vm_id VARCHAR(50) REFERENCES vms(id),
+            snapshot_id VARCHAR(100) NOT NULL,
+            type VARCHAR(20) DEFAULT 'manual',
+            state VARCHAR(20) DEFAULT 'pending',
+            size_gb INTEGER DEFAULT 0,
+            storage_location TEXT,
+            started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            completed_at TIMESTAMP,
+            error_message TEXT
+        ))",
+        
+        // VM metrics table
+        R"(CREATE TABLE IF NOT EXISTS vm_metrics (
+            id INTEGER PRIMARY KEY,
+            vm_id VARCHAR(50) REFERENCES vms(id),
+            timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            cpu_usage REAL,
+            memory_usage REAL,
+            disk_usage REAL,
+            network_in REAL,
+            network_out REAL,
+            iops_read REAL,
+            iops_write REAL
+        ))",
+        
+        // Old VM instances table (for backward compatibility)
         R"(CREATE TABLE IF NOT EXISTS vm_instances (
             id INTEGER PRIMARY KEY,
             provider VARCHAR(50),
@@ -458,13 +530,40 @@ bool Database::initializeSchema() {
         
         // IP addresses table
         R"(CREATE TABLE IF NOT EXISTS ip_addresses (
-            id INTEGER PRIMARY KEY,
+            id VARCHAR(50) PRIMARY KEY,
+            address VARCHAR(45) NOT NULL,
+            type VARCHAR(10),
+            status VARCHAR(20),
             provider VARCHAR(50),
-            ip_address VARCHAR(45),
-            allocation_id VARCHAR(100),
-            associated_instance_id INTEGER REFERENCES vm_instances(id),
             region VARCHAR(50),
-            status VARCHAR(20)
+            allocation_id VARCHAR(100),
+            associated_vm_id VARCHAR(50),
+            gateway VARCHAR(45),
+            netmask VARCHAR(45),
+            cidr VARCHAR(50),
+            is_elastic BOOLEAN DEFAULT false,
+            cost_per_hour REAL DEFAULT 0.0,
+            allocated_at TIMESTAMP,
+            associated_at TIMESTAMP,
+            released_at TIMESTAMP,
+            tags JSON
+        ))",
+        
+        // IP pools table
+        R"(CREATE TABLE IF NOT EXISTS ip_pools (
+            id VARCHAR(50) PRIMARY KEY,
+            name VARCHAR(255) NOT NULL,
+            cidr VARCHAR(50) NOT NULL,
+            type VARCHAR(10),
+            provider VARCHAR(50),
+            region VARCHAR(50),
+            total_addresses INTEGER DEFAULT 0,
+            available_addresses INTEGER DEFAULT 0,
+            allocated_addresses INTEGER DEFAULT 0,
+            reserved_addresses INTEGER DEFAULT 0,
+            excluded_ranges JSON,
+            tags JSON,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ))",
         
         // Modules table
@@ -504,6 +603,12 @@ bool Database::initializeSchema() {
         "CREATE INDEX IF NOT EXISTS idx_domains_expiration ON domains(expiration_date)",
         "CREATE INDEX IF NOT EXISTS idx_certificates_domain ON certificates(domain_id)",
         "CREATE INDEX IF NOT EXISTS idx_certificates_expiration ON certificates(expiration_date)",
+        "CREATE INDEX IF NOT EXISTS idx_vms_provider ON vms(provider)",
+        "CREATE INDEX IF NOT EXISTS idx_vms_state ON vms(state)",
+        "CREATE INDEX IF NOT EXISTS idx_vms_name ON vms(name)",
+        "CREATE INDEX IF NOT EXISTS idx_vm_snapshots_vm_id ON vm_snapshots(vm_id)",
+        "CREATE INDEX IF NOT EXISTS idx_vm_backups_vm_id ON vm_backups(vm_id)",
+        "CREATE INDEX IF NOT EXISTS idx_vm_metrics_vm_id ON vm_metrics(vm_id)",
         "CREATE INDEX IF NOT EXISTS idx_vm_instances_provider ON vm_instances(provider)",
         "CREATE INDEX IF NOT EXISTS idx_vm_instances_status ON vm_instances(status)",
         nullptr

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cctype>
 #include <iomanip>
+#include <random>
 #include <sstream>
 
 namespace stratos::utils {
@@ -56,6 +57,19 @@ std::string getCurrentTimestamp() {
     std::ostringstream oss;
     oss << std::put_time(std::localtime(&time), "%Y-%m-%d %H:%M:%S");
     return oss.str();
+}
+
+std::string generateId(int length) {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<> dis(0, 15);
+    
+    const char* hex = "0123456789abcdef";
+    std::stringstream ss;
+    for (int i = 0; i < length; ++i) {
+        ss << hex[dis(gen)];
+    }
+    return ss.str();
 }
 
 bool fileExists(const std::string& path) {

@@ -302,8 +302,4 @@ std::string RestApi::getCurrentTimestamp() {
     return oss.str();
 }
 
-void RestApi::registerRoutes() {
-    // Implementation above
-}
-
 } // namespace stratos::web

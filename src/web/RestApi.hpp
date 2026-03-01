@@ -13,6 +13,24 @@ public:
     
 private:
     RestApi() = default;
+    
+    // Handler methods
+    Response handleHealth(const Request& req);
+    Response handleStatus(const Request& req);
+    Response handleListDomains(const Request& req);
+    Response handleCreateDomain(const Request& req);
+    Response handleGetDomain(const Request& req);
+    Response handleUpdateDomain(const Request& req);
+    Response handleDeleteDomain(const Request& req);
+    Response handleListCertificates(const Request& req);
+    Response handleCreateCertificate(const Request& req);
+    Response handleListVMs(const Request& req);
+    Response handleCreateVM(const Request& req);
+    Response handleListModules(const Request& req);
+    Response handleGetModule(const Request& req);
+    Response handleModuleAction(const Request& req);
+    Response methodNotAllowed();
+    std::string getCurrentTimestamp();
 };
 
 } // namespace stratos::web
