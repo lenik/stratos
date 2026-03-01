@@ -1,0 +1,36 @@
+Stratos
+    - manage multiple domain (vhost)
+    - manage certs. (auto & manual)
+    - wxwidgets app
+    - utilize libacme++
+
+1. domain names
+    - listing, show expire date and alert before.
+    - connect with namecheap/godday/.. account
+    - register/renew/configure-dns with API
+    - cert setup
+2. vm instances
+    - listing, show detail/info, pause/resume/stop
+    - connect with amazonaws/aliyun/google etc
+3. ip address
+    - listing/assoc/release with API
+4. pluggable module architecture and builtin modules.
+    - nginx
+    - apache
+    - bind
+    - powerdns
+    - postgresql
+    - mysql
+    
+Each module has a manifest, setup UI (for input parameters), scripts for: install, uninstall, deploy, reload, restart, pause/resume, health-checking, backup/restore, web-access, realtime charts, firewall setup, etc.
+
+Module unit tests in docker sandbox (strato-sandbox:bullseye).
+
+5. example of deploying a nginx module:
+    - install/remove preconfigured modules using checking list
+    - integrate with local setup
+        for example, user webroot at /var/www
+        and user check "nginx" module, specify webroot, vm, domain, yoursname will do the rest.
+
+6. embedded(CivetWeb) web access to Stratos.
+

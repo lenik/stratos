@@ -1,0 +1,98 @@
+.
+├── deployments
+│   ├── ansible
+│   ├── kubernetes
+│   ├── systemd
+│   └── terraform
+├── docker
+│   └── Dockerfile
+├── docs
+│   └── api
+├── examples
+├── include
+│   └── stratos
+│       ├── cli
+│       ├── core
+│       ├── domain
+│       ├── ip
+│       ├── module
+│       ├── utils
+│       ├── vm
+│       └── web
+├── modules
+│   ├── apache
+│   │   ├── config
+│   │   ├── fixtures
+│   │   ├── scripts
+│   │   ├── tests
+│   │   └── ui
+│   ├── bind
+│   │   ├── config
+│   │   ├── fixtures
+│   │   ├── scripts
+│   │   ├── tests
+│   │   └── ui
+│   ├── mysql
+│   │   ├── config
+│   │   ├── fixtures
+│   │   ├── scripts
+│   │   ├── tests
+│   │   └── ui
+│   ├── nginx
+│   │   ├── config
+│   │   ├── fixtures
+│   │   ├── scripts
+│   │   ├── tests
+│   │   ├── ui
+│   │   └── manifest.json
+│   ├── postgresql
+│   │   ├── config
+│   │   ├── fixtures
+│   │   ├── scripts
+│   │   ├── tests
+│   │   └── ui
+│   └── powerdns
+│       ├── config
+│       ├── fixtures
+│       ├── scripts
+│       ├── tests
+│       └── ui
+├── src
+│   ├── cli
+│   │   ├── CLI.cpp
+│   │   └── main.cpp
+│   ├── core
+│   │   ├── Configuration.cpp
+│   │   ├── Database.cpp
+│   │   └── Logger.cpp
+│   ├── domain
+│   ├── ip
+│   ├── module
+│   ├── vm
+│   ├── web
+│   │   ├── RestApi.cpp
+│   │   └── WebServer.cpp
+│   └── main.cpp
+├── tests
+│   ├── e2e
+│   ├── fixtures
+│   ├── integration
+│   └── unit
+├── tools
+├── build.sh
+├── claude.md
+├── CMakeLists.txt
+├── DELIVERABLES.md
+├── DEPLOYMENT_MIGRATION_GUIDE.md
+├── IMPLEMENTATION_SUMMARY.md
+├── install.sh
+├── MODULE_SPECIFICATION.md
+├── MODULE_TESTING_SPECIFICATION.md
+├── PROJECT_STRUCTURE.md
+├── QUICKSTART.md
+├── README.md
+├── STRUCTURE.txt
+├── TECHNICAL_SPECIFICATION.md
+└── TODO.md
+
+71 directories, 25 files

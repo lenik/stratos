@@ -1,0 +1,6 @@
+{
+  "name": "apache",
+  "version": "2.4.57",
+  "description": "Apache HTTP Server",
+  "category": "webserver"
+}

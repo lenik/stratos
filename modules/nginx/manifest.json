@@ -1,0 +1,94 @@
+{
+  "name": "nginx",
+  "version": "1.25.3",
+  "description": "High-performance HTTP server and reverse proxy",
+  "author": "Stratos Team",
+  "license": "MIT",
+  "homepage": "https://stratos.io/modules/nginx",
+  
+  "stratos_version": ">=1.0.0",
+  "api_version": "v1",
+  
+  "category": "webserver",
+  "tags": ["web", "http", "reverse-proxy", "load-balancer"],
+  
+  "dependencies": {
+    "modules": [],
+    "system": {
+      "packages": ["nginx", "libssl-dev", "zlib1g-dev"],
+      "min_memory": "256MB",
+      "min_disk": "100MB"
+    }
+  },
+  
+  "capabilities": [
+    "http_server",
+    "https_server",
+    "reverse_proxy",
+    "load_balancer",
+    "static_content",
+    "ssl_termination"
+  ],
+  
+  "ports": {
+    "http": 80,
+    "https": 443,
+    "status": 8080
+  },
+  
+  "scripts": {
+    "install": "scripts/install.sh",
+    "uninstall": "scripts/uninstall.sh",
+    "deploy": "scripts/deploy.sh",
+    "reload": "scripts/reload.sh",
+    "restart": "scripts/restart.sh",
+    "start": "scripts/start.sh",
+    "stop": "scripts/stop.sh",
+    "pause": "scripts/pause.sh",
+    "resume": "scripts/resume.sh",
+    "health_check": "scripts/health-check.sh",
+    "backup": "scripts/backup.sh",
+    "restore": "scripts/restore.sh",
+    "web_access": "scripts/web-access.sh",
+    "firewall": "scripts/firewall.sh",
+    "metrics": "scripts/metrics.sh"
+  },
+  
+  "ui": {
+    "setup": "ui/setup.html",
+    "dashboard": "ui/dashboard.html",
+    "icon": "ui/icon.svg"
+  },
+  
+  "config": {
+    "file": "config/defaults.conf",
+    "schema": "config/schema.json",
+    "location": "/etc/nginx/nginx.conf"
+  },
+  
+  "health_check": {
+    "endpoint": "/health",
+    "interval": 30,
+    "timeout": 5,
+    "retries": 3
+  },
+  
+  "metrics": {
+    "enabled": true,
+    "endpoint": "/metrics",
+    "format": "prometheus",
+    "interval": 15
+  },
+  
+  "backup": {
+    "enabled": true,
+    "paths": [
+      "/etc/nginx",
+      "/var/www"
+    ],
+    "exclude": [
+      "*.log",
+      "cache/*"
+    ]
+  }
+}

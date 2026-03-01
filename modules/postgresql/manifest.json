@@ -1,0 +1,6 @@
+{
+  "name": "postgresql",
+  "version": "16.1",
+  "description": "PostgreSQL Database",
+  "category": "database"
+}
