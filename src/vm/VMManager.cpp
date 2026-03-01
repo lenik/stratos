@@ -1,4 +1,5 @@
-#include "stratos/vm/VMManager.hpp"
+#include "VMManager.hpp"
+
 namespace stratos::vm {
 VMManager& VMManager::getInstance() { static VMManager i; return i; }
 bool VMManager::initialize() { return true; }

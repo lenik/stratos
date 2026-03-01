@@ -1,4 +1,5 @@
-#include "stratos/gui/DashboardPanel.hpp"
+#include "DashboardPanel.hpp"
+
 #include <wx/sizer.h>
 #include <wx/statbmp.h>
 #include <wx/stockitem.h>

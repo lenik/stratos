@@ -1,12 +1,13 @@
 #ifndef STRATOS_CORE_EVENTMANAGER_HPP
 #define STRATOS_CORE_EVENTMANAGER_HPP
 
-#include <string>
-#include <map>
-#include <vector>
-#include <functional>
-#include <mutex>
 #include <nlohmann/json.hpp>
+
+#include <functional>
+#include <map>
+#include <mutex>
+#include <string>
+#include <vector>
 
 namespace stratos::core {
 

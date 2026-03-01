@@ -1,7 +1,11 @@
-#include "stratos/core/ProcessManager.hpp"
-#include "stratos/core/Logger.hpp"
+#include "ProcessManager.hpp"
+
+#include "Logger.hpp"
+
 #include <cstdlib>
+
 #include <sys/wait.h>
+
 #include <unistd.h>
 
 namespace stratos::core {

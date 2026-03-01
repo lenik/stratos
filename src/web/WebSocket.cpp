@@ -1,5 +1,6 @@
-#include "stratos/web/WebSocket.hpp"
-#include "stratos/core/Logger.hpp"
+#include "WebSocket.hpp"
+
+#include "../core/Logger.hpp"
 
 namespace stratos::web {
 

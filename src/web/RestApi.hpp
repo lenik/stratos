@@ -1,7 +1,7 @@
 #ifndef STRATOS_WEB_RESTAPI_HPP
 #define STRATOS_WEB_RESTAPI_HPP
 
-#include "stratos/web/WebServer.hpp"
+#include "WebServer.hpp"
 
 namespace stratos::web {
 

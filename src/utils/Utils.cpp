@@ -1,8 +1,9 @@
-#include "stratos/utils/Utils.hpp"
+#include "Utils.hpp"
+
 #include <algorithm>
 #include <cctype>
-#include <sstream>
 #include <iomanip>
+#include <sstream>
 
 namespace stratos::utils {
 

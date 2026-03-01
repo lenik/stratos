@@ -1,6 +1,8 @@
-#include "stratos/gui/ApiClient.hpp"
-#include <curl/curl.h>
+#include "ApiClient.hpp"
+
 #include <sstream>
+
+#include <curl/curl.h>
 
 namespace stratos::gui {
 

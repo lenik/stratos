@@ -1,5 +1,7 @@
-#include "stratos/security/AuthManager.hpp"
-#include "stratos/core/Logger.hpp"
+#include "AuthManager.hpp"
+
+#include "../core/Logger.hpp"
+
 #include <openssl/evp.h>
 #include <openssl/rand.h>
 

@@ -1,6 +1,7 @@
-#include "stratos/cli/CLI.hpp"
-#include <iostream>
+#include "CLI.hpp"
+
 #include <algorithm>
+#include <iostream>
 
 namespace stratos::cli {
 

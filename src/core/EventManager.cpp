@@ -1,5 +1,6 @@
-#include "stratos/core/EventManager.hpp"
-#include "stratos/core/Logger.hpp"
+#include "EventManager.hpp"
+
+#include "Logger.hpp"
 
 namespace stratos::core {
 

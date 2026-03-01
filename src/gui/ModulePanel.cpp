@@ -1,8 +1,9 @@
-#include "stratos/gui/ModulePanel.hpp"
-#include <wx/sizer.h>
-#include <wx/stattext.h>
+#include "ModulePanel.hpp"
+
 #include <wx/button.h>
 #include <wx/msgdlg.h>
+#include <wx/sizer.h>
+#include <wx/stattext.h>
 
 namespace stratos::gui {
 

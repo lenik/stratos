@@ -1,4 +1,5 @@
-#include "stratos/gui/CertificatePanel.hpp"
+#include "CertificatePanel.hpp"
+
 #include <wx/sizer.h>
 #include <wx/stattext.h>
 

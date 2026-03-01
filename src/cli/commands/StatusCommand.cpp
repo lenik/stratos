@@ -1,1 +1,1 @@
-#include "stratos/cli/commands/StatusCommand.hpp"
+#include "StatusCommand.hpp"

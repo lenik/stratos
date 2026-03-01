@@ -1,10 +1,11 @@
 #ifndef STRATOS_GUI_DOMAINPANEL_HPP
 #define STRATOS_GUI_DOMAINPANEL_HPP
 
-#include <wx/wx.h>
+#include "ApiClient.hpp"
+
 #include <wx/dataview.h>
 #include <wx/toolbar.h>
-#include "stratos/gui/ApiClient.hpp"
+#include <wx/wx.h>
 
 namespace stratos::gui {
 

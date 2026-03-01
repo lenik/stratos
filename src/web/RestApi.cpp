@@ -1,7 +1,9 @@
-#include "stratos/web/RestApi.hpp"
-#include "stratos/web/WebServer.hpp"
-#include "stratos/core/Logger.hpp"
-#include "stratos/core/Database.hpp"
+#include "RestApi.hpp"
+
+#include "WebServer.hpp"
+
+#include "../core/Database.hpp"
+#include "../core/Logger.hpp"
 
 namespace stratos::web {
 

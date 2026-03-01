@@ -1,5 +1,6 @@
-#include "stratos/core/ServiceManager.hpp"
-#include "stratos/core/Logger.hpp"
+#include "ServiceManager.hpp"
+
+#include "Logger.hpp"
 
 namespace stratos::core {
 

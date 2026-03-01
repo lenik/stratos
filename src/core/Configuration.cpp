@@ -1,9 +1,11 @@
-#include "stratos/core/Configuration.hpp"
-#include "stratos/core/Logger.hpp"
-#include <fstream>
-#include <sstream>
+#include "Configuration.hpp"
+
+#include "Logger.hpp"
+
 #include <algorithm>
 #include <cctype>
+#include <fstream>
+#include <sstream>
 
 namespace stratos::core {
 

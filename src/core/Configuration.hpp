@@ -1,11 +1,12 @@
 #ifndef STRATOS_CORE_CONFIGURATION_HPP
 #define STRATOS_CORE_CONFIGURATION_HPP
 
-#include <string>
+#include <nlohmann/json.hpp>
+
 #include <map>
 #include <mutex>
 #include <optional>
-#include <nlohmann/json.hpp>
+#include <string>
 
 namespace stratos::core {
 

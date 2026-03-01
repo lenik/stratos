@@ -1,8 +1,12 @@
-#include "stratos/core/Logger.hpp"
-#include "stratos/core/Configuration.hpp"
-#include <iostream>
+#include "Logger.hpp"
+
+#include "Configuration.hpp"
+
 #include <iomanip>
+#include <iostream>
+
 #include <sys/stat.h>
+
 #include <unistd.h>
 
 namespace stratos::core {

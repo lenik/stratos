@@ -1,4 +1,5 @@
-#include "stratos/gui/StratosApp.hpp"
+#include "StratosApp.hpp"
+
 #include <wx/wx.h>
 
 // Entry point for GUI application

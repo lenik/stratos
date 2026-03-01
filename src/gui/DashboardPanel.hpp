@@ -1,11 +1,12 @@
 #ifndef STRATOS_GUI DASHPANEL_HPP
 #define STRATOS_GUI_DASHPANEL_HPP
 
-#include <wx/wx.h>
+#include "ApiClient.hpp"
+
 #include <wx/gauge.h>
-#include <wx/stattext.h>
 #include <wx/listctrl.h>
-#include "stratos/gui/ApiClient.hpp"
+#include <wx/stattext.h>
+#include <wx/wx.h>
 
 namespace stratos::gui {
 

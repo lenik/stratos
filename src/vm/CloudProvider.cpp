@@ -1,4 +1,5 @@
-#include "stratos/vm/CloudProvider.hpp"
+#include "CloudProvider.hpp"
+
 namespace stratos::vm {
 CloudProvider::~CloudProvider() {}
 }

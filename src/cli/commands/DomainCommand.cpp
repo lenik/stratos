@@ -1,1 +1,1 @@
-#include "stratos/cli/commands/DomainCommand.hpp"
+#include "DomainCommand.hpp"

@@ -1,6 +1,8 @@
-#include "stratos/gui/StratosApp.hpp"
-#include "stratos/gui/MainFrame.hpp"
-#include "stratos/core/Logger.hpp"
+#include "StratosApp.hpp"
+
+#include "MainFrame.hpp"
+
+#include "../core/Logger.hpp"
 
 namespace stratos::gui {
 

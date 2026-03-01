@@ -1,4 +1,5 @@
-#include "stratos/domain/DomainRegistrar.hpp"
+#include "DomainRegistrar.hpp"
+
 namespace stratos::domain {
 DomainRegistrar::~DomainRegistrar() {}
 }

@@ -1,13 +1,15 @@
 #ifndef STRATOS_CORE_DATABASE_HPP
 #define STRATOS_CORE_DATABASE_HPP
 
-#include <string>
-#include <vector>
+#include <nlohmann/json.hpp>
+
 #include <map>
 #include <mutex>
 #include <optional>
+#include <string>
+#include <vector>
+
 #include <sqlite3.h>
-#include <nlohmann/json.hpp>
 
 namespace stratos::core {
 

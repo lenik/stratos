@@ -1,9 +1,10 @@
 #ifndef STRATOS_GUI_CERTIFICATEPANEL_HPP
 #define STRATOS_GUI_CERTIFICATEPANEL_HPP
 
-#include <wx/wx.h>
+#include "ApiClient.hpp"
+
 #include <wx/dataview.h>
-#include "stratos/gui/ApiClient.hpp"
+#include <wx/wx.h>
 
 namespace stratos::gui {
 

@@ -1,4 +1,5 @@
-#include "stratos/ip/IPManager.hpp"
+#include "IPManager.hpp"
+
 namespace stratos::ip {
 IPManager& IPManager::getInstance() { static IPManager i; return i; }
 bool IPManager::initialize() { return true; }

@@ -1,1 +1,1 @@
-#include "stratos/cli/commands/HealthCommand.hpp"
+#include "HealthCommand.hpp"

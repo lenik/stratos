@@ -1,13 +1,14 @@
 #ifndef STRATOS_UTILS_UTILS_HPP
 #define STRATOS_UTILS_UTILS_HPP
 
+#include <chrono>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
 #include <string>
 #include <vector>
-#include <fstream>
-#include <sstream>
+
 #include <sys/stat.h>
-#include <chrono>
-#include <iomanip>
 
 namespace stratos::utils {
 

@@ -1,4 +1,5 @@
-#include "stratos/module/ModuleInterface.hpp"
+#include "ModuleInterface.hpp"
+
 namespace stratos::module {
 std::string moduleStateToString(ModuleState state) { return "running"; }
 }

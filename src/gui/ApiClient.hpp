@@ -1,11 +1,13 @@
 #ifndef STRATOS_GUI_APICLIENT_HPP
 #define STRATOS_GUI_APICLIENT_HPP
 
+#include <nlohmann/json.hpp>
+
+#include <wx/string.h>
+
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
-#include <nlohmann/json.hpp>
-#include <wx/string.h>
 
 namespace stratos::gui {
 

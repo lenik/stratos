@@ -1,1 +1,1 @@
-#include "stratos/cli/commands/ModuleCommand.hpp"
+#include "ModuleCommand.hpp"

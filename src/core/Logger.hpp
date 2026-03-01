@@ -1,14 +1,14 @@
 #ifndef STRATOS_CORE_LOGGER_HPP
 #define STRATOS_CORE_LOGGER_HPP
 
-#include <string>
-#include <fstream>
-#include <mutex>
-#include <queue>
-#include <thread>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <fstream>
+#include <mutex>
+#include <queue>
+#include <string>
+#include <thread>
 
 namespace stratos::core {
 

@@ -1,9 +1,10 @@
-#include "stratos/core/Configuration.hpp"
-#include "stratos/core/Logger.hpp"
-#include "stratos/core/Database.hpp"
-#include "stratos/web/WebServer.hpp"
-#include <csignal>
+#include "core/Configuration.hpp"
+#include "core/Database.hpp"
+#include "core/Logger.hpp"
+#include "web/WebServer.hpp"
+
 #include <atomic>
+#include <csignal>
 #include <iostream>
 
 using namespace stratos;

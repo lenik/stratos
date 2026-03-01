@@ -1,5 +1,6 @@
-#include "stratos/security/CertificateManager.hpp"
-#include "stratos/core/Logger.hpp"
+#include "CertificateManager.hpp"
+
+#include "../core/Logger.hpp"
 
 namespace stratos::security {
 

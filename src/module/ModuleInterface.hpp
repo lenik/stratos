@@ -1,9 +1,10 @@
 #ifndef STRATOS_MODULE_MODULEINTERFACE_HPP
 #define STRATOS_MODULE_MODULEINTERFACE_HPP
 
-#include <string>
-#include <map>
 #include <nlohmann/json.hpp>
+
+#include <map>
+#include <string>
 
 namespace stratos::module {
 

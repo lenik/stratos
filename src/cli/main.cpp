@@ -1,9 +1,10 @@
-#include <iostream>
-#include <string>
-#include <map>
+#include "CLI.hpp"
+
 #include <functional>
+#include <iostream>
+#include <map>
+#include <string>
 #include <vector>
-#include "stratos/cli/CLI.hpp"
 
 using namespace stratos::cli;
 

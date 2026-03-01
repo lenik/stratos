@@ -1,5 +1,7 @@
-#include "stratos/gui/MainFrame.hpp"
-#include "stratos/core/Logger.hpp"
+#include "MainFrame.hpp"
+
+#include "../core/Logger.hpp"
+
 #include <wx/icon.h>
 
 namespace stratos::gui {

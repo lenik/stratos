@@ -1,9 +1,9 @@
 #ifndef STRATOS_CLI_CLI_HPP
 #define STRATOS_CLI_CLI_HPP
 
-#include <string>
-#include <map>
 #include <functional>
+#include <map>
+#include <string>
 #include <vector>
 
 namespace stratos::cli {

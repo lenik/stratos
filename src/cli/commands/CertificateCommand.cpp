@@ -1,1 +1,1 @@
-#include "stratos/cli/commands/CertificateCommand.hpp"
+#include "CertificateCommand.hpp"

@@ -1,4 +1,5 @@
-#include "stratos/module/ScriptRunner.hpp"
+#include "ScriptRunner.hpp"
+
 namespace stratos::module {
 ScriptRunner& ScriptRunner::getInstance() { static ScriptRunner i; return i; }
 bool ScriptRunner::initialize() { return true; }

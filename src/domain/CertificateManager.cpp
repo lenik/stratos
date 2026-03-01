@@ -1,4 +1,5 @@
-#include "stratos/domain/CertificateManager.hpp"
+#include "CertificateManager.hpp"
+
 namespace stratos::domain {
 CertificateManager& CertificateManager::getInstance() { static CertificateManager i; return i; }
 bool CertificateManager::initialize() { return true; }

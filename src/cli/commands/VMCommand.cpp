@@ -1,1 +1,1 @@
-#include "stratos/cli/commands/VMCommand.hpp"
+#include "VMCommand.hpp"

@@ -1,4 +1,5 @@
-#include "stratos/gui/IPPanel.hpp"
+#include "IPPanel.hpp"
+
 #include <wx/sizer.h>
 #include <wx/stattext.h>
 

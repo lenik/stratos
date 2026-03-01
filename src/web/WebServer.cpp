@@ -1,8 +1,10 @@
-#include "stratos/web/WebServer.hpp"
-#include "stratos/core/Configuration.hpp"
-#include "stratos/core/Logger.hpp"
-#include <sstream>
+#include "WebServer.hpp"
+
+#include "../core/Configuration.hpp"
+#include "../core/Logger.hpp"
+
 #include <cstring>
+#include <sstream>
 
 namespace stratos::web {
 

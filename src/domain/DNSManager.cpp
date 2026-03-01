@@ -1,4 +1,5 @@
-#include "stratos/domain/DNSManager.hpp"
+#include "DNSManager.hpp"
+
 namespace stratos::domain {
 DNSManager& DNSManager::getInstance() { static DNSManager i; return i; }
 bool DNSManager::initialize() { return true; }

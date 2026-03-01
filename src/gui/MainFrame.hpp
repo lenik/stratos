@@ -1,26 +1,26 @@
 #ifndef STRATOS_GUI_MAINFRAME_HPP
 #define STRATOS_GUI_MAINFRAME_HPP
 
-#include <wx/wx.h>
-#include <wx/notebook.h>
-#include <wx/aui/aui.h>
-#include <wx/treectrl.h>
-#include <wx/listctrl.h>
-#include <wx/dataview.h>
-#include <wx/grid.h>
-#include <wx/ribbon/ribbon.h>
-#include <wx/ribbon/art.h>
-#include <wx/statbmp.h>
-#include <wx/gauge.h>
-#include <wx/timer.h>
+#include "ApiClient.hpp"
+#include "CertificatePanel.hpp"
+#include "DashboardPanel.hpp"
+#include "DomainPanel.hpp"
+#include "IPPanel.hpp"
+#include "ModulePanel.hpp"
+#include "VMPanel.hpp"
 
-#include "stratos/gui/ApiClient.hpp"
-#include "stratos/gui/DashboardPanel.hpp"
-#include "stratos/gui/DomainPanel.hpp"
-#include "stratos/gui/VMPanel.hpp"
-#include "stratos/gui/ModulePanel.hpp"
-#include "stratos/gui/CertificatePanel.hpp"
-#include "stratos/gui/IPPanel.hpp"
+#include <wx/aui/aui.h>
+#include <wx/dataview.h>
+#include <wx/gauge.h>
+#include <wx/grid.h>
+#include <wx/listctrl.h>
+#include <wx/notebook.h>
+#include <wx/ribbon/art.h>
+#include <wx/ribbon/ribbon.h>
+#include <wx/statbmp.h>
+#include <wx/timer.h>
+#include <wx/treectrl.h>
+#include <wx/wx.h>
 
 namespace stratos::gui {
 

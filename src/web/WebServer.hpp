@@ -1,13 +1,15 @@
 #ifndef STRATOS_WEB_WEBSERVER_HPP
 #define STRATOS_WEB_WEBSERVER_HPP
 
-#include <string>
-#include <map>
+#include <nlohmann/json.hpp>
+
 #include <functional>
+#include <map>
 #include <memory>
 #include <mutex>
+#include <string>
+
 #include <civetweb.h>
-#include <nlohmann/json.hpp>
 
 namespace stratos::web {
 

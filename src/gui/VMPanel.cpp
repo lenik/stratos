@@ -1,4 +1,5 @@
-#include "stratos/gui/VMPanel.hpp"
+#include "VMPanel.hpp"
+
 #include <wx/sizer.h>
 #include <wx/stattext.h>
 

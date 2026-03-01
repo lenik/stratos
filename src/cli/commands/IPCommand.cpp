@@ -1,1 +1,1 @@
-#include "stratos/cli/commands/IPCommand.hpp"
+#include "IPCommand.hpp"

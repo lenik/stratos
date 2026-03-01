@@ -2,6 +2,7 @@
 #define STRATOS_DOMAIN_DOMAINREGISTRAR_HPP
 #include <string>
 #include <vector>
+
 namespace stratos::domain {
 class DomainRegistrar {
 public:

@@ -1,7 +1,9 @@
-#include "stratos/core/Database.hpp"
-#include "stratos/core/Logger.hpp"
-#include <fstream>
+#include "Database.hpp"
+
+#include "Logger.hpp"
+
 #include <filesystem>
+#include <fstream>
 
 namespace stratos::core {
 

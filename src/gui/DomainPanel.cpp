@@ -1,6 +1,7 @@
-#include "stratos/gui/DomainPanel.hpp"
-#include <wx/sizer.h>
+#include "DomainPanel.hpp"
+
 #include <wx/msgdlg.h>
+#include <wx/sizer.h>
 #include <wx/textdlg.h>
 
 namespace stratos::gui {

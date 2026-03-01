@@ -1,5 +1,6 @@
-#include "stratos/domain/DomainManager.hpp"
-#include "stratos/core/Logger.hpp"
+#include "DomainManager.hpp"
+
+#include "../core/Logger.hpp"
 
 namespace stratos::domain {
 

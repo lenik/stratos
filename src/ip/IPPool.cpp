@@ -1,4 +1,5 @@
-#include "stratos/ip/IPPool.hpp"
+#include "IPPool.hpp"
+
 namespace stratos::ip {
 IPPool& IPPool::getInstance() { static IPPool i; return i; }
 bool IPPool::initialize() { return true; }
