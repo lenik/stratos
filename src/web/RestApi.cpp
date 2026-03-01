@@ -4,8 +4,21 @@
 
 #include "../core/Database.hpp"
 #include "../core/Logger.hpp"
+#include "../vm/VMManager.hpp"
+#include "../ip/IPManager.hpp"
+#include "../module/ModuleManager.hpp"
+#include "../domain/DomainManager.hpp"
+#include "../security/CertificateManager.hpp"
+
+#include <nlohmann/json.hpp>
 
 namespace stratos::web {
+
+using namespace vm;
+using namespace ip;
+using namespace module;
+using namespace domain;
+using namespace security;
 
 RestApi& RestApi::getInstance() {
     static RestApi instance;
@@ -198,19 +211,37 @@ Response RestApi::handleCreateCertificate(const Request& req) {
 }
 
 Response RestApi::handleListVMs(const Request& req) {
+    (void)req;
     nlohmann::json vms = nlohmann::json::array();
     
-    vms.push_back({
-        {"id", "i-12345678"},
-        {"provider", "aws"},
-        {"instance_type", "t2.micro"},
-        {"region", "us-east-1"},
-        {"status", "running"},
-        {"public_ip", "54.123.45.67"}
-    });
+    auto& vmManager = VMManager::getInstance();
+    auto vmList = vmManager.listVMs();
+    
+    for (const auto& vmConfig : vmList) {
+        auto vmInfo = vmManager.getVMInfo(vmConfig.id);
+        nlohmann::json vmJson = {
+            {"id", vmConfig.id},
+            {"name", vmConfig.name},
+            {"provider", vmConfig.provider},
+            {"instance_type", vmConfig.instanceType},
+            {"region", vmConfig.region},
+            {"status", vmInfo ? vmStateToString(vmInfo->state) : "unknown"},
+            {"cpu_count", vmConfig.cpuCount},
+            {"memory_gb", vmConfig.memoryGB}
+        };
+        
+        if (vmInfo) {
+            vmJson["public_ip"] = vmInfo->publicIp;
+            vmJson["private_ip"] = vmInfo->privateIp;
+            vmJson["cpu_usage"] = vmInfo->cpuUsage;
+            vmJson["memory_usage"] = vmInfo->memoryUsage;
+        }
+        
+        vms.push_back(vmJson);
+    }
     
     Response resp;
-    resp.setSuccess({{"vms", vms}});
+    resp.setSuccess({{"vms", vms}, {"total", vms.size()}});
     return resp;
 }
 
@@ -227,64 +258,223 @@ Response RestApi::handleCreateVM(const Request& req) {
         return resp;
     }
     
-    // TODO: Create VM
-    
-    Response resp;
-    resp.setSuccess({{"id", "i-new123"}, {"status", "pending"}});
-    return resp;
+    try {
+        VMConfig config;
+        config.name = req.json.value("name", "vm-" + utils::generateId(8));
+        config.description = req.json.value("description", "");
+        config.provider = req.json["provider"];
+        config.region = req.json.value("region", "us-east-1");
+        config.instanceType = req.json["instance_type"];
+        config.cpuCount = req.json.value("cpu_count", 1);
+        config.memoryGB = req.json.value("memory_gb", 1);
+        config.diskGB = req.json.value("disk_gb", 10);
+        
+        auto& vmManager = VMManager::getInstance();
+        std::string vmId = vmManager.createVM(config);
+        
+        if (vmId.empty()) {
+            Response resp;
+            resp.setError(500, "Failed to create VM");
+            return resp;
+        }
+        
+        // Start the VM
+        vmManager.startVM(vmId);
+        
+        Response resp;
+        resp.setSuccess({
+            {"id", vmId},
+            {"name", config.name},
+            {"status", "pending"},
+            {"message", "VM creation initiated"}
+        });
+        return resp;
+        
+    } catch (const std::exception& e) {
+        Response resp;
+        resp.setError(500, std::string("VM creation failed: ") + e.what());
+        return resp;
+    }
 }
 
 Response RestApi::handleListModules(const Request& req) {
+    (void)req;
     nlohmann::json modules = nlohmann::json::array();
     
-    modules.push_back({
-        {"name", "nginx"},
-        {"version", "1.25.3"},
-        {"enabled", true},
-        {"status", "running"},
-        {"health", "healthy"}
-    });
+    auto& moduleManager = ModuleManager::getInstance();
+    auto moduleList = moduleManager.listModules();
     
-    modules.push_back({
-        {"name", "postgresql"},
-        {"version", "16.1"},
-        {"enabled", true},
-        {"status", "running"},
-        {"health", "healthy"}
-    });
+    for (const auto& mod : moduleList) {
+        nlohmann::json modJson = {
+            {"name", mod.name},
+            {"version", mod.version},
+            {"path", mod.path},
+            {"state", mod.state == ModuleState::RUNNING ? "running" : 
+                       mod.state == ModuleState::STOPPED ? "stopped" :
+                       mod.state == ModuleState::INSTALLED ? "installed" : "unknown"},
+            {"enabled", mod.state != ModuleState::UNINSTALLED}
+        };
+        
+        // Get health status if running
+        if (mod.state == ModuleState::RUNNING) {
+            auto health = moduleManager.checkModuleHealth(mod.name);
+            modJson["health"] = health.healthy ? "healthy" : "unhealthy";
+            modJson["health_message"] = health.message;
+        }
+        
+        modules.push_back(modJson);
+    }
     
     Response resp;
-    resp.setSuccess({{"modules", modules}});
+    resp.setSuccess({{"modules", modules}, {"total", modules.size()}});
     return resp;
 }
 
 Response RestApi::handleGetModule(const Request& req) {
+    (void)req;
     std::string uri = req.path;
     size_t lastSlash = uri.rfind('/');
     std::string moduleName = uri.substr(lastSlash + 1);
     
+    auto& moduleManager = ModuleManager::getInstance();
+    auto modOpt = moduleManager.getModule(moduleName);
+    
+    if (!modOpt.has_value()) {
+        Response resp;
+        resp.setError(404, "Module not found: " + moduleName);
+        return resp;
+    }
+    
+    const auto& mod = modOpt.value();
+    nlohmann::json modJson = {
+        {"name", mod.name},
+        {"version", mod.version},
+        {"path", mod.path},
+        {"state", mod.state == ModuleState::RUNNING ? "running" : 
+                   mod.state == ModuleState::STOPPED ? "stopped" :
+                   mod.state == ModuleState::INSTALLED ? "installed" : "unknown"},
+        {"enabled", mod.state != ModuleState::UNINSTALLED},
+        {"config", mod.config}
+    };
+    
+    if (mod.state == ModuleState::RUNNING) {
+        auto health = moduleManager.checkModuleHealth(mod.name);
+        modJson["health"] = health.healthy ? "healthy" : "unhealthy";
+        modJson["health_message"] = health.message;
+        
+        auto metrics = moduleManager.getModuleMetrics(mod.name);
+        modJson["metrics"] = {
+            {"uptime_seconds", metrics.uptimeSeconds},
+            {"cpu_usage", metrics.cpuUsage},
+            {"memory_usage", metrics.memoryUsage}
+        };
+    }
+    
     Response resp;
-    resp.setSuccess({
-        {"name", moduleName},
-        {"version", "1.0.0"},
-        {"enabled", true},
-        {"status", "running"}
-    });
+    resp.setSuccess(modJson);
     return resp;
 }
 
 Response RestApi::handleModuleAction(const Request& req) {
     std::string uri = req.path;
     
-    // Parse action from URI
-    size_t lastSlash = uri.rfind('/');
-    std::string action = uri.substr(lastSlash + 1);
+    // Parse module name and action from URI
+    // Expected format: /api/v1/modules/:name/:action
+    std::vector<std::string> parts;
+    std::string part;
+    std::istringstream iss(uri);
+    while (std::getline(iss, part, '/')) {
+        if (!part.empty()) parts.push_back(part);
+    }
     
-    // TODO: Execute module action
+    if (parts.size() < 3) {
+        Response resp;
+        resp.setError(400, "Invalid module action URL");
+        return resp;
+    }
     
-    Response resp;
-    resp.setSuccess({{"action", action}, {"status", "success"}});
-    return resp;
+    std::string moduleName = parts[parts.size() - 2];
+    std::string action = parts.back();
+    
+    auto& moduleManager = ModuleManager::getInstance();
+    
+    try {
+        bool success = false;
+        std::string message;
+        
+        if (action == "start") {
+            success = moduleManager.startModule(moduleName);
+            message = "Module started";
+        } else if (action == "stop") {
+            success = moduleManager.stopModule(moduleName);
+            message = "Module stopped";
+        } else if (action == "restart") {
+            success = moduleManager.restartModule(moduleName);
+            message = "Module restarted";
+        } else if (action == "reload") {
+            success = moduleManager.reloadModule(moduleName);
+            message = "Module reloaded";
+        } else if (action == "enable") {
+            // Enable is same as load + start
+            success = moduleManager.loadModule(moduleName) && moduleManager.startModule(moduleName);
+            message = "Module enabled";
+        } else if (action == "disable") {
+            success = moduleManager.stopModule(moduleName, true) && moduleManager.unloadModule(moduleName, true);
+            message = "Module disabled";
+        } else if (action == "health") {
+            auto health = moduleManager.checkModuleHealth(moduleName);
+            Response resp;
+            resp.setSuccess({
+                {"module", moduleName},
+                {"healthy", health.healthy},
+                {"status", health.status},
+                {"message", health.message},
+                {"consecutive_failures", health.consecutiveFailures}
+            });
+            return resp;
+        } else if (action == "metrics") {
+            auto metrics = moduleManager.getModuleMetrics(moduleName);
+            Response resp;
+            resp.setSuccess({
+                {"module", moduleName},
+                {"uptime_seconds", metrics.uptimeSeconds},
+                {"cpu_usage", metrics.cpuUsage},
+                {"memory_usage", metrics.memoryUsage}
+            });
+            return resp;
+        } else if (action == "backup") {
+            std::string path = req.json.value("path", "");
+            if (path.empty()) {
+                path = "/opt/strato/backups/" + moduleName + "-" + getCurrentTimestamp() + ".tar.gz";
+            }
+            success = moduleManager.backupModule(moduleName, path);
+            message = "Backup created: " + path;
+        } else {
+            Response resp;
+            resp.setError(400, "Unknown action: " + action);
+            return resp;
+        }
+        
+        if (!success) {
+            Response resp;
+            resp.setError(500, "Action failed: " + action);
+            return resp;
+        }
+        
+        Response resp;
+        resp.setSuccess({
+            {"module", moduleName},
+            {"action", action},
+            {"status", "success"},
+            {"message", message}
+        });
+        return resp;
+        
+    } catch (const std::exception& e) {
+        Response resp;
+        resp.setError(500, std::string("Action failed: ") + e.what());
+        return resp;
+    }
 }
 
 Response RestApi::methodNotAllowed() {

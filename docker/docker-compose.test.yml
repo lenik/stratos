@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # Stratos test sandbox
+  stratos-sandbox:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.sandbox
+    image: strato-sandbox:bullseye
+    container_name: stratos-test-sandbox
+    volumes:
+      - ../tests:/opt/strato/tests
+      - ../modules:/opt/strato/modules
+      - ./test-results:/opt/strato/test-results
+    environment:
+      - STRATO_ENV=test
+      - STRATO_LOG_LEVEL=debug
+    ports:
+      - "8080:8080"
+      - "8081:80"
+      - "8443:443"
+    networks:
+      - stratos-test
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Mock DNS server
+  mock-dns:
+    image: andyshinn/dnsmasq:2.80
+    container_name: stratos-mock-dns
+    ports:
+      - "5353:53/udp"
+      - "5353:53/tcp"
+    volumes:
+      - ./mock-dns.conf:/etc/dnsmasq.conf
+    networks:
+      - stratos-test
+
+  # Mock database for testing
+  mock-db:
+    image: postgres:13-alpine
+    container_name: stratos-mock-db
+    environment:
+      POSTGRES_DB: stratos_test
+      POSTGRES_USER: stratos
+      POSTGRES_PASSWORD: test_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - stratos-test
+
+  # Mock ACME CA server
+  mock-ca:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.mock-ca
+    image: strato-mock-ca:latest
+    container_name: stratos-mock-ca
+    ports:
+      - "4000:4000"
+    networks:
+      - stratos-test
+
+networks:
+  stratos-test:
+    driver: bridge
+
+volumes:
+  test-results:
