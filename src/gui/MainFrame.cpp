@@ -26,7 +26,13 @@ MainFrame::MainFrame(const wxString& title)
     // Create UI
     CreateRibbonBar();
     CreateNotebook();
-    CreateStatusBar();
+    InitStatusBar();
+    
+    // Bind events
+    Bind(wxEVT_MENU, &MainFrame::OnRefresh, this, wxID_REFRESH);
+    Bind(wxEVT_MENU, &MainFrame::OnSettings, this, wxID_PREFERENCES);
+    Bind(wxEVT_MENU, &MainFrame::OnAbout, this, wxID_ABOUT);
+    Bind(wxEVT_MENU, &MainFrame::OnExit, this, wxID_EXIT);
     
     // Start auto-refresh timer (30 seconds)
     refreshTimer->Start(30000);
@@ -46,26 +52,32 @@ MainFrame::~MainFrame() {
 void MainFrame::CreateRibbonBar() {
     ribbonBar = new wxRibbonBar(this, wxID_ANY);
     
+    // Create placeholder bitmaps (16x16 pixels)
+    wxBitmap placeholderBitmap(16, 16);
+    wxMemoryDC dc(placeholderBitmap);
+    dc.SetBackground(wxBrush(wxColour(200, 200, 200)));
+    dc.Clear();
+    
     // Home page
     wxRibbonPage* homePage = new wxRibbonPage(ribbonBar, wxID_ANY);
     
     wxRibbonButtonBar* navButtons = new wxRibbonButtonBar(homePage, wxID_ANY);
-    navButtons->AddButton(1001, "Dashboard", wxArtProvider::GetBitmap(wxART_HELP, wxART_BUTTON));
-    navButtons->AddButton(1002, "Domains", wxArtProvider::GetBitmap(wxART_LIST, wxART_BUTTON));
-    navButtons->AddButton(1003, "VMs", wxArtProvider::GetBitmap(wxART_EXECUTABLE_FILE, wxART_BUTTON));
-    navButtons->AddButton(1004, "Modules", wxArtProvider::GetBitmap(wxART_ADD_BOOKMARK, wxART_BUTTON));
-    navButtons->AddButton(1005, "Certificates", wxArtProvider::GetBitmap(wxART_CERTIFICATE, wxART_BUTTON));
-    navButtons->AddButton(1006, "IP Addresses", wxArtProvider::GetBitmap(wxART_NETWORK, wxART_BUTTON));
+    navButtons->AddButton(1001, "Dashboard", placeholderBitmap);
+    navButtons->AddButton(1002, "Domains", placeholderBitmap);
+    navButtons->AddButton(1003, "VMs", placeholderBitmap);
+    navButtons->AddButton(1004, "Modules", placeholderBitmap);
+    navButtons->AddButton(1005, "Certificates", placeholderBitmap);
+    navButtons->AddButton(1006, "IP Addresses", placeholderBitmap);
     
     wxRibbonButtonBar* actionButtons = new wxRibbonButtonBar(homePage, wxID_ANY);
-    actionButtons->AddButton(wxID_REFRESH, "Refresh", wxArtProvider::GetBitmap(wxART_REDO, wxART_BUTTON));
-    actionButtons->AddButton(wxID_PREFERENCES, "Settings", wxArtProvider::GetBitmap(wxART_TICK_MARK, wxART_BUTTON));
+    actionButtons->AddButton(wxID_REFRESH, "Refresh", placeholderBitmap);
+    actionButtons->AddButton(wxID_PREFERENCES, "Settings", placeholderBitmap);
     
     // Help page
     wxRibbonPage* helpPage = new wxRibbonPage(ribbonBar, wxID_ANY);
     wxRibbonButtonBar* helpButtons = new wxRibbonButtonBar(helpPage, wxID_ANY);
-    helpButtons->AddButton(wxID_ABOUT, "About", wxArtProvider::GetBitmap(wxART_HELP, wxART_BUTTON));
-    helpButtons->AddButton(wxID_EXIT, "Exit", wxArtProvider::GetBitmap(wxART_QUIT, wxART_BUTTON));
+    helpButtons->AddButton(wxID_ABOUT, "About", placeholderBitmap);
+    helpButtons->AddButton(wxID_EXIT, "Exit", placeholderBitmap);
     
     ribbonBar->Realize();
 }
@@ -91,7 +103,7 @@ void MainFrame::CreateNotebook() {
     notebook->AddPage(ipPanel, "IP Addresses", false);
 }
 
-void MainFrame::CreateStatusBar() {
+void MainFrame::InitStatusBar() {
     statusBar = CreateStatusBar(3);
     
     int widths[] = {-1, 200, 150};
@@ -136,13 +148,8 @@ void MainFrame::OnSettings(wxCommandEvent& event) {
 }
 
 void MainFrame::OnAbout(wxCommandEvent& event) {
-    wxAboutDialogInfo info;
-    info.SetName("Stratos");
-    info.SetVersion("1.0.0");
-    info.SetDescription("Server Management Platform");
-    info.SetCopyright("(C) 2026 Stratos Team");
-    
-    wxAboutBox(info);
+    wxMessageBox("Stratos Server Management Platform\nVersion 1.0.0\n\n(C) 2026 Stratos Team", 
+                 "About Stratos", wxOK | wxICON_INFORMATION);
 }
 
 void MainFrame::OnExit(wxCommandEvent& event) {
@@ -162,6 +169,11 @@ void MainFrame::OnRefresh(wxCommandEvent& event) {
     }
     
     UpdateStatusBar();
+}
+
+void MainFrame::OnRibbonPageChanged(wxRibbonBarEvent& event) {
+    // Refresh when page changes
+    OnRefresh(event);
 }
 
 void MainFrame::OnRefreshTimer(wxTimerEvent& event) {
@@ -188,5 +200,31 @@ void MainFrame::OnClose(wxCloseEvent& event) {
     refreshTimer->Stop();
     Destroy();
 }
+
+// Event table
+wxBEGIN_EVENT_TABLE(MainFrame, wxFrame)
+    // Ribbon bar page changed events
+    EVT_RIBBONBAR_PAGE_CHANGED(wxID_ANY, MainFrame::OnRibbonPageChanged)
+    
+    // Menu events
+    EVT_MENU(wxID_EXIT, MainFrame::OnExit)
+    EVT_MENU(wxID_ABOUT, MainFrame::OnAbout)
+    EVT_MENU(wxID_PREFERENCES, MainFrame::OnSettings)
+    EVT_MENU(wxID_REFRESH, MainFrame::OnRefresh)
+    
+    // Navigation events
+    EVT_MENU(1001, MainFrame::OnDashboard)
+    EVT_MENU(1002, MainFrame::OnDomains)
+    EVT_MENU(1003, MainFrame::OnVMs)
+    EVT_MENU(1004, MainFrame::OnModules)
+    EVT_MENU(1005, MainFrame::OnCertificates)
+    EVT_MENU(1006, MainFrame::OnIPs)
+    
+    // Close event
+    EVT_CLOSE(MainFrame::OnClose)
+    
+    // Timer event
+    EVT_TIMER(1, MainFrame::OnRefreshTimer)
+wxEND_EVENT_TABLE()
 
 } // namespace stratos::gui

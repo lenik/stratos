@@ -33,18 +33,7 @@ private:
     void OnConfigureDNS(wxCommandEvent& event);
     void OnRequestCert(wxCommandEvent& event);
     void OnRefresh(wxCommandEvent& event);
-    
-    wxDECLARE_EVENT_TABLE();
 };
-
-wxBEGIN_EVENT_TABLE(DomainPanel, wxPanel)
-    EVT_MENU(2001, DomainPanel::OnRegisterDomain)
-    EVT_MENU(2002, DomainPanel::OnRenewDomain)
-    EVT_MENU(2003, DomainPanel::OnDeleteDomain)
-    EVT_MENU(2004, DomainPanel::OnConfigureDNS)
-    EVT_MENU(2005, DomainPanel::OnRequestCert)
-    EVT_MENU(2006, DomainPanel::OnRefresh)
-wxEND_EVENT_TABLE()
 
 } // namespace stratos::gui
 

@@ -25,13 +25,7 @@ private:
     void OnStart(wxCommandEvent& event);
     void OnStop(wxCommandEvent& event);
     void OnRefresh(wxCommandEvent& event);
-    
-    wxDECLARE_EVENT_TABLE();
 };
-
-wxBEGIN_EVENT_TABLE(ModulePanel, wxPanel)
-    EVT_BUTTON(wxID_ANY, ModulePanel::OnInstall)
-wxEND_EVENT_TABLE()
 
 } // namespace stratos::gui
 

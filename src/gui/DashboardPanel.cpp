@@ -75,18 +75,15 @@ void DashboardPanel::CreateUI() {
     wxStaticBox* healthBox = new wxStaticBox(this, wxID_ANY, "System Health");
     wxStaticBoxSizer* healthSizer = new wxStaticBoxSizer(healthBox, wxHORIZONTAL);
     
-    coreHealth = new wxStaticBitmap(healthBox, wxID_ANY,
-                                    wxArtProvider::GetBitmap(wxART_TICK_MARK, wxART_BUTTON));
+    coreHealth = new wxStaticBitmap(healthBox, wxID_ANY, wxNullBitmap);
     healthSizer->Add(new wxStaticText(healthBox, wxID_ANY, "Core: "), 0, wxALL, 5);
     healthSizer->Add(coreHealth, 0, wxALL, 5);
     
-    dbHealth = new wxStaticBitmap(healthBox, wxID_ANY,
-                                  wxArtProvider::GetBitmap(wxART_TICK_MARK, wxART_BUTTON));
+    dbHealth = new wxStaticBitmap(healthBox, wxID_ANY, wxNullBitmap);
     healthSizer->Add(new wxStaticText(healthBox, wxID_ANY, "  Database: "), 0, wxALL, 5);
     healthSizer->Add(dbHealth, 0, wxALL, 5);
     
-    webHealth = new wxStaticBitmap(healthBox, wxID_ANY,
-                                   wxArtProvider::GetBitmap(wxART_TICK_MARK, wxART_BUTTON));
+    webHealth = new wxStaticBitmap(healthBox, wxID_ANY, wxNullBitmap);
     healthSizer->Add(new wxStaticText(healthBox, wxID_ANY, "  Web: "), 0, wxALL, 5);
     healthSizer->Add(webHealth, 0, wxALL, 5);
     

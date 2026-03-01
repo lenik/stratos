@@ -39,8 +39,8 @@ endif
 wx_config = find_program('wx-config', required: true)
 
 # Get wxWidgets flags
-result_cxx = run_command(wx_config, '--cxxflags', check: true)
-result_libs = run_command(wx_config, '--libs', 'core,adv,base', check: true)
+result_cxx = run_command(wx_config, '--cxxflags', 'core,adv,base,ribbon,aui', check: true)
+result_libs = run_command(wx_config, '--libs', 'core,adv,base,ribbon,aui', check: true)
 
 # Parse cxxflags for include dirs
 wx_cxxflags = result_cxx.stdout().split()
@@ -91,19 +91,6 @@ stratos_core = static_library('stratos_core',
   ],
   include_directories: inc,
   dependencies: [openssl_dep, sqlite3_dep, libcurl_dep, json_dep],
-  install: false
-)
-
-# Web server library  
-stratos_web = static_library('stratos_web',
-  [
-    'src/web/WebServer.cpp',
-    'src/web/RestApi.cpp',
-    'src/web/WebSocket.cpp',
-  ],
-  include_directories: inc,
-  link_with: stratos_core,
-  dependencies: [civetweb_dep, civetweb_base_dep],
   install: false
 )
 
@@ -166,6 +153,19 @@ stratos_module = static_library('stratos_module',
   install: false
 )
 
+# Web server library  
+stratos_web = static_library('stratos_web',
+  [
+    'src/web/WebServer.cpp',
+    'src/web/RestApi.cpp',
+    'src/web/WebSocket.cpp',
+  ],
+  include_directories: inc,
+  link_with: [stratos_core, stratos_vm, stratos_module, stratos_domain, stratos_ip],
+  dependencies: [civetweb_dep, civetweb_base_dep],
+  install: false
+)
+
 # Main executable (headless server)
 executable('stratos-core',
   ['src/main.cpp'],
@@ -205,7 +205,7 @@ executable('stratos-cli',
   install_dir: get_option('prefix') / 'bin'
 )
 
-# GUI Application (wxWidgets)
+# GUI Application (wxWidgets) - MANDATORY
 executable('stratos-gui',
   [
     'src/gui/main.cpp',
@@ -232,6 +232,7 @@ executable('stratos-gui',
   install: true,
   install_dir: get_option('prefix') / 'bin'
 )
+message('GUI Application: Enabled (REQUIRED)')
 
 # Module packages - installed as directories with manifest and scripts
 # Nginx module package

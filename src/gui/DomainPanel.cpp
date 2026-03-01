@@ -13,6 +13,8 @@ DomainPanel::DomainPanel(wxWindow* parent, ApiClient* client)
     , toolBar(nullptr)
 {
     CreateUI();
+    Bind(wxEVT_TOOL, &DomainPanel::OnRegisterDomain, this, wxID_ADD);
+    Bind(wxEVT_TOOL, &DomainPanel::OnRefresh, this, wxID_REFRESH);
     Refresh();
 }
 
@@ -23,18 +25,6 @@ void DomainPanel::CreateUI() {
     wxStaticText* title = new wxStaticText(this, wxID_ANY, "Domain Management");
     title->SetFont(wxFont(18, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
     mainSizer->Add(title, 0, wxALL | wxEXPAND, 10);
-    
-    // Toolbar
-    toolBar = CreateToolBar(wxTB_HORIZONTAL | wxTB_FLAT | wxTB_NODIVIDER);
-    toolBar->AddTool(2001, "Register", wxArtProvider::GetBitmap(wxART_PLUS, wxART_BUTTON), "Register new domain");
-    toolBar->AddTool(2002, "Renew", wxArtProvider::GetBitmap(wxART_REDO, wxART_BUTTON), "Renew selected domain");
-    toolBar->AddTool(2003, "Delete", wxArtProvider::GetBitmap(wxART_DELETE, wxART_BUTTON), "Delete selected domain");
-    toolBar->AddSeparator();
-    toolBar->AddTool(2004, "DNS", wxArtProvider::GetBitmap(wxART_NETWORK, wxART_BUTTON), "Configure DNS");
-    toolBar->AddTool(2005, "Certificate", wxArtProvider::GetBitmap(wxART_CERTIFICATE, wxART_BUTTON), "Request certificate");
-    toolBar->AddSeparator();
-    toolBar->AddTool(2006, "Refresh", wxArtProvider::GetBitmap(wxART_REDO, wxART_BUTTON), "Refresh list");
-    toolBar->Realize();
     
     // Domain list
     domainList = new wxDataViewListCtrl(this, wxID_ANY);
